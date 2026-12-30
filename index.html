@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>읽고 열기</title>
+<style>
+  *{box-sizing:border-box}
+  body{font-family:sans-serif;margin:0;background:#f6f3ec;color:#222}
+  main{max-width:680px;margin:auto;padding:12px 14px}
+  article,section.card{background:#fff;border-radius:16px;padding:16px 18px;line-height:1.8;font-size:19px}
+  h1{margin:4px 0 6px;font-size:26px} h1+p{margin:0 0 12px} h2{margin:2px 0 8px} article p{margin:8px 0}
+  button{background:#4a7dff;color:#fff;border:0;border-radius:12px;padding:14px 18px;font-size:18px;width:100%;margin-top:12px;transition:background .2s;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  button:active{transform:scale(.99)}
+  button:disabled{opacity:.55;cursor:default}
+  button.secondary{background:#888}
+  .levels{display:flex;gap:8px;margin:0 0 12px}
+  .levels button{flex:1;margin-top:0;background:#fff;color:#333;border:2px solid #ccc}
+  .levels button[aria-pressed="true"]{background:#4a7dff;color:#fff;border-color:#4a7dff;font-weight:bold}
+  input[type=text]{width:100%;padding:14px;font-size:18px;border:2px solid #ccc;border-radius:12px;margin:8px 0 4px}
+  input.ok{border-color:#2e9e4f;background:#eefaf1}
+  input.no{border-color:#d9534f;background:#fdf0f0}
+  .fb{font-size:16px;margin:0 0 6px;min-height:20px;line-height:1.5}
+  .fb.ok{color:#1e7a38;font-weight:bold}
+  .fb.no{color:#c0392b;font-weight:bold}
+  .hidden{display:none!important}
+  #result{font-size:20px;text-align:center;padding:32px}
+  .hint{background:#fff8d6;border:1px solid #e6cf6b;border-radius:12px;padding:12px 14px;line-height:1.75;font-size:17px;margin:6px 0 14px}
+  .choice{border:2px solid #ddd;border-radius:12px;padding:12px 14px;margin:8px 0;line-height:1.7;font-size:17px}
+  .choice label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+  .choice input{margin-top:6px;flex:0 0 auto}
+  .choice.ok{border-color:#2e9e4f;background:#eefaf1}
+  .choice.no{border-color:#d9534f;background:#fdf0f0}
+  .notice{background:#eef4ff;border:1px solid #b9cdf5;border-radius:12px;padding:12px 14px;line-height:1.75;font-size:17px;margin:0 0 12px}
+  .notice.warn{background:#fff4e5;border-color:#e8c48a}
+  .answer{background:#eefaf1;border:1px solid #9fd3ae;border-radius:12px;padding:14px 16px;line-height:1.8;margin:12px 0}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  .shake{animation:shake .3s}
+  .story-illustration{display:block;width:100%;max-width:560px;height:min(30vh,210px);object-fit:cover;object-position:center 42%;margin:6px auto 10px;border-radius:12px}
+  .illustration-placeholder{display:flex;align-items:center;justify-content:center;width:100%;max-width:560px;height:min(22vh,150px);margin:6px auto 10px;border:2px dashed #cfc8b8;border-radius:12px;background:#faf7ef;color:#999;font-size:16px}
+  #status{color:#666;font-size:15px;margin:0 0 10px}
+</style>
+</head>
+<body>
+<main>
+  <h1>읽고 열기</h1>
+  <p>앱을 열려면 읽고 열기를 통과해야 해요. 짧은 글을 읽고 퀴즈를 맞혀 보세요.</p>
+
+  <div class="levels" role="group" aria-label="수준 선택">
+    <button type="button" data-level="elementary3" aria-pressed="false">초3</button>
+    <button type="button" data-level="elementary5" aria-pressed="true">초5</button>
+    <button type="button" data-level="middle2" aria-pressed="false">중2</button>
+  </div>
+  <p id="status"></p>
+  <p id="loadNotice" class="notice warn hidden"></p>
+  <p id="loading" class="notice hidden">글을 불러오는 중이에요…</p>
+
+  <article id="story" class="hidden">
+    <h2 id="storyTitle"></h2>
+    <img id="storyImage" class="story-illustration hidden" alt="">
+    <div id="illustrationPlaceholder" class="illustration-placeholder">삽화가 들어갈 자리예요</div>
+    <div id="storyBody"></div>
+    <p id="phaseNotice" class="notice hidden">이번에는 2번 문제가 객관식으로 바뀌었어요. 알맞은 답을 골라 보세요.</p>
+    <button type="button" id="toQuizBtn">다 읽었어요, 퀴즈 풀기</button>
+  </article>
+
+  <section id="quiz" class="card hidden">
+    <h2>퀴즈</h2>
+    <label for="a1" id="q1Label"></label>
+    <input type="text" id="a1" placeholder="답을 써 보세요" autocomplete="off">
+    <p id="fb1" class="fb"></p>
+    <p id="hint1" class="hint hidden"></p>
+
+    <label for="a2" id="q2Label"></label>
+    <input type="text" id="a2" placeholder="답을 써 보세요" autocomplete="off">
+    <div id="choices" class="hidden"></div>
+    <p id="fb2" class="fb"></p>
+    <p id="hint2" class="hint hidden"></p>
+
+    <p id="backNotice" style="color:#666;font-size:15px;margin:16px 0 0">다시 보기는 한 번만 가능해요. 잘 읽고 돌아오세요!</p>
+    <button type="button" id="backBtn" class="secondary">글로 돌아가 다시 보기 (한 번만)</button>
+    <button type="button" id="checkBtn">답 확인하기</button>
+    <p id="msg"></p>
+    <p id="lockMsg" class="hidden" style="color:#b00;font-weight:bold"></p>
+  </section>
+
+  <!-- 통과 전 정답 공개: 모두 맞혔어도 정답을 다시 읽고 통과 -->
+  <section id="answers" class="card hidden">
+    <h2>모두 맞혔어요! 정답을 다시 읽어 보세요</h2>
+    <div class="answer"><p><strong>1번 정답:</strong> <span id="answer1Text"></span></p></div>
+    <div class="answer"><p><strong>2번 정답:</strong> <span id="answer2Text"></span></p></div>
+    <p id="answerWaitMsg" style="color:#666;font-size:16px;text-align:center">정답을 천천히 읽어 보세요. 7초 뒤에 통과할 수 있어요.</p>
+    <button type="button" id="passBtn" disabled>정답을 읽었어요, 통과하기 (7초)</button>
+  </section>
+
+  <section id="result" class="card hidden">원하는 앱이 열렸어요. 즐겁게 놀아요!
+    <button type="button" class="secondary" id="nextBtn">다른 글 읽기</button>
+  </section>
+</main>
+
+<script>
+// ============================================================
+// 데이터 주소 설정
+// 기본값 '' : 이 파일과 같은 폴더의 data/ 를 불러옵니다.
+// 데이터를 다른 GitHub Pages 주소에 올렸다면 그 주소를 넣으세요.
+// 예) const DATA_BASE_URL = 'https://사용자이름.github.io/저장소이름/';
+// ============================================================
+const DATA_BASE_URL = '';
+
+const LEVELS = { elementary3: '초3', elementary5: '초5', middle2: '중2' };
+const READ_KEY = 'readingApp.readIds.v1';
+const LEVEL_KEY = 'readingApp.level.v1';
+
+// 온라인 데이터를 불러오지 못했을 때 쓰는 내장 샘플 1개
+const FALLBACK_STORY = {
+  id: 'sample-001',
+  title: '도토리를 숨긴 다람쥐',
+  body: '아기 다람쥐 토토는 가을 숲에서 반짝이는 도토리를 주웠어요. 토토는 겨울에 먹으려고 도토리를 땅속 여기저기에 숨겼어요. 그런데 며칠 뒤, 숨긴 곳이 하나도 기억나지 않았어요.\n\n토토는 울상이 되어 참나무 아래를 빙빙 돌았어요. 그때 늙은 부엉이가 말했어요. "네가 숨긴 자리마다 작은 싹이 날 거야." 봄이 되자 정말 곳곳에서 초록 싹이 올라왔어요. 토토는 남은 도토리로 친구들과 잔치를 열고, 싹을 소중히 돌보기로 했어요.',
+  quiz1: '토토가 겨울에 먹으려고 땅속에 숨긴 것은 무엇인가요? (한 단어로 답해 보세요)',
+  answer1_keywords: ['도토리'],
+  answer1_display: '도토리',
+  quiz2: '봄이 되었을 때 토토가 숨긴 자리에서 무엇이 올라왔나요?',
+  answer2_keywords: ['싹'],
+  answer2_display: '초록 싹',
+  hints1: ['참나무 아래에서 주운 열매예요.', '다람쥐가 볼에 넣고 다니는 가을 열매를 떠올려 보세요.', '껍데기가 단단하고 모자처럼 생긴 부분이 있는 열매예요.'],
+  hints2: ['봄에 땅에서 처음 올라오는 초록 부분이에요.', '씨앗이 자라기 시작할 때 보이는 연한 줄기예요.', '부엉이가 말한 대로 자리마다 올라온 작은 초록이에요.']
+};
+const FALLBACK_DISTRACTORS = ['빨간 단풍잎', '하얀 눈사람'];
+
+let manifest = null;
+const poolCache = {};
+let level = 'elementary5';
+let pool = [];
+let story = null;
+let phase = 'basic'; // 'basic' 주관식 2문제 / 'mc' 2번 객관식
+let backUsed = false;
+let totalFails = 0;
+let fails = { 1: 0, 2: 0 };
+let locked = false;
+let lastChecked = null;
+let mcChoices = []; // [{text, correct}]
+let answerTimer = null;
+let lockTimer = null;
+let usingFallback = false;
+
+function $(id) { return document.getElementById(id); }
+function stripSpaces(v) { return (v || '').replace(/\s+/g, ''); }
+function baseUrl() {
+  if (!DATA_BASE_URL) return '';
+  return DATA_BASE_URL.endsWith('/') ? DATA_BASE_URL : DATA_BASE_URL + '/';
+}
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
+// 채점: 공백을 모두 지운 답 안에 정답 키워드(공백 제거)가 들어 있으면 정답.
+// 키워드가 여러 개면 그중 하나만 들어 있어도 정답이에요.
+function grade(raw, keywords) {
+  const v = stripSpaces(raw);
+  if (!v) return false;
+  const list = Array.isArray(keywords) ? keywords : [keywords];
+  return list.some(function (k) {
+    const key = stripSpaces(k);
+    return key && v.includes(key);
+  });
+}
+
+function loadReadIds() {
+  try { return JSON.parse(localStorage.getItem(READ_KEY)) || {}; }
+  catch (e) { return {}; }
+}
+function saveReadIds(map) {
+  try { localStorage.setItem(READ_KEY, JSON.stringify(map)); } catch (e) {}
+}
+function markRead(lv, id) {
+  const map = loadReadIds();
+  if (!Array.isArray(map[lv])) map[lv] = [];
+  if (!map[lv].includes(id)) map[lv].push(id);
+  saveReadIds(map);
+}
+
+// 안 읽은 글 중에서 랜덤으로 고릅니다. 다 읽었으면 기록을 비우고 다시 시작해요.
+function pickStory() {
+  if (!pool.length) return null;
+  const map = loadReadIds();
+  const read = Array.isArray(map[level]) ? map[level] : [];
+  let unread = pool.filter(function (s) { return !read.includes(s.id); });
+  if (!unread.length) {
+    map[level] = story && pool.length > 1 ? [story.id] : [];
+    saveReadIds(map);
+    unread = pool.filter(function (s) { return !map[level].includes(s.id); });
+    if (!unread.length) unread = pool;
+  }
+  return unread[Math.floor(Math.random() * unread.length)];
+}
+
+function imageUrlOf(s) {
+  const fields = ['illustration_url', 'image_url', 'illustration', 'image', 'img_url', 'picture_url'];
+  for (const f of fields) {
+    const v = s[f];
+    if (typeof v === 'string' && v.trim()) {
+      const url = v.trim();
+      if (/^(https?:|data:|\/)/.test(url)) return url;
+      return baseUrl() + url.replace(/^\.\//, '');
+    }
+  }
+  return '';
+}
+
+function renderStory() {
+  $('storyTitle').textContent = story.title || '';
+  const img = $('storyImage');
+  const url = imageUrlOf(story);
+  if (url) {
+    img.src = url;
+    img.alt = (story.title || '') + ' 삽화';
+    img.classList.remove('hidden');
+    $('illustrationPlaceholder').classList.add('hidden');
+  } else {
+    img.removeAttribute('src');
+    img.classList.add('hidden');
+    $('illustrationPlaceholder').classList.remove('hidden');
+  }
+  const body = $('storyBody');
+  body.textContent = '';
+  String(story.body || '').split(/\n\s*\n/).forEach(function (para) {
+    const p = document.createElement('p');
+    p.textContent = para.replace(/\n/g, ' ');
+    body.appendChild(p);
+  });
+  $('q1Label').textContent = '1. ' + (story.quiz1 || '');
+  $('q2Label').textContent = '2. ' + (story.quiz2 || '');
+  $('answer1Text').textContent = story.answer1_display || '';
+  $('answer2Text').textContent = story.answer2_display || '';
+  updateStatus();
+}
+
+function updateStatus() {
+  if (usingFallback) { $('status').textContent = '내장 샘플 글을 보여주고 있어요.'; return; }
+  const read = (loadReadIds()[level] || []).length;
+  $('status').textContent = LEVELS[level] + ' 글 ' + pool.length + '개 중 ' + Math.min(read, pool.length) + '개를 읽었어요.';
+}
+
+function resetRound() {
+  backUsed = false;
+  totalFails = 0;
+  fails = { 1: 0, 2: 0 };
+  locked = false;
+  lastChecked = null;
+  ['a1', 'a2'].forEach(function (id) {
+    const el = $(id); el.value = ''; el.disabled = false;
+    el.classList.remove('ok', 'no');
+  });
+  document.querySelectorAll('input[name="choice2"]').forEach(function (el) {
+    el.checked = false; el.disabled = false;
+  });
+  document.querySelectorAll('.choice').forEach(function (el) { el.classList.remove('ok', 'no'); });
+  ['fb1', 'fb2'].forEach(function (id) { const el = $(id); el.textContent = ''; el.className = 'fb'; });
+  ['hint1', 'hint2', 'lockMsg'].forEach(function (id) { $(id).classList.add('hidden'); });
+  $('msg').textContent = '';
+  ['checkBtn', 'backBtn'].forEach(function (id) { $(id).disabled = false; });
+  $('backBtn').classList.remove('hidden');
+  $('backNotice').classList.remove('hidden');
+  $('toQuizBtn').textContent = '다 읽었어요, 퀴즈 풀기';
+  applyPhase();
+}
+
+// 2번 문제 모양(주관식 입력칸 / 객관식 선택지)을 단계에 맞게 바꿉니다.
+function applyPhase() {
+  const isMc = phase === 'mc';
+  $('a2').classList.toggle('hidden', isMc);
+  $('choices').classList.toggle('hidden', !isMc);
+  $('phaseNotice').classList.toggle('hidden', !isMc);
+  if (isMc) buildChoices();
+}
+
+function buildChoices() {
+  const correct = story.answer2_display || '';
+  const others = shuffle(pool.filter(function (s) {
+    return s.id !== story.id && s.answer2_display && s.answer2_display !== correct;
+  })).slice(0, 2).map(function (s) { return s.answer2_display; });
+  FALLBACK_DISTRACTORS.forEach(function (d) {
+    if (others.length < 2 && d !== correct && !others.includes(d)) others.push(d);
+  });
+  mcChoices = shuffle(
+    [{ text: correct, correct: true }].concat(
+      others.map(function (t) { return { text: t, correct: false }; })
+    )
+  );
+  const box = $('choices');
+  box.textContent = '';
+  mcChoices.forEach(function (c, i) {
+    const div = document.createElement('div');
+    div.className = 'choice';
+    div.id = 'choice2-' + i;
+    const label = document.createElement('label');
+    const radio = document.createElement('input');
+    radio.type = 'radio'; radio.name = 'choice2'; radio.value = String(i);
+    const span = document.createElement('span');
+    span.textContent = c.text;
+    label.appendChild(radio);
+    label.appendChild(span);
+    div.appendChild(label);
+    box.appendChild(div);
+  });
+}
+
+function showOnly(id) {
+  ['story', 'quiz', 'answers', 'result'].forEach(function (x) {
+    $(x).classList.toggle('hidden', x !== id);
+  });
+  window.scrollTo(0, 0);
+}
+
+function startStory() {
+  if (answerTimer) { clearInterval(answerTimer); answerTimer = null; }
+  if (lockTimer) { clearInterval(lockTimer); lockTimer = null; }
+  story = pickStory();
+  if (!story) return;
+  markRead(level, story.id);
+  phase = 'basic';
+  renderStory();
+  resetRound();
+  showOnly('story');
+}
+
+function showQuiz() {
+  if (backUsed) {
+    $('backBtn').classList.add('hidden');
+    $('backNotice').classList.add('hidden');
+  }
+  showOnly('quiz');
+}
+
+function goBack() {
+  if (backUsed || locked) return;
+  backUsed = true;
+  $('toQuizBtn').textContent = '다시 읽었어요, 퀴즈로 돌아가기';
+  showOnly('story');
+}
+
+function markResult(q, ok) {
+  const fb = $('fb' + q);
+  fb.className = 'fb ' + (ok ? 'ok' : 'no');
+  fb.textContent = ok ? '✓ 이 문제는 맞았어요!' : '✗ 이 문제는 아직 아니에요. 다시 생각해 보세요.';
+  if (q === 1 || phase !== 'mc') {
+    const el = $('a' + q);
+    el.classList.toggle('ok', ok);
+    el.classList.toggle('no', !ok);
+  }
+}
+
+// 힌트는 문제별로 2회 오답부터, 틀릴수록 다음 힌트를 보여줍니다.
+function showHint(q) {
+  if (fails[q] < 2) return;
+  const hints = q === 1 ? story.hints1 : story.hints2;
+  if (!Array.isArray(hints) || !hints.length) return;
+  const idx = Math.min(fails[q] - 2, hints.length - 1);
+  const text = hints[idx];
+  if (!text) return;
+  const el = $('hint' + q);
+  el.textContent = text.startsWith('힌트') ? text : '힌트: ' + text;
+  el.classList.remove('hidden');
+}
+
+function flashBtn() {
+  const btn = $('checkBtn');
+  btn.textContent = '답을 고쳐 보세요';
+  btn.style.background = '#e67e22';
+  btn.classList.remove('shake');
+  void btn.offsetWidth;
+  btn.classList.add('shake');
+  setTimeout(function () {
+    btn.textContent = '답 확인하기';
+    btn.style.background = '';
+  }, 1400);
+}
+
+function selectedChoice() {
+  const el = document.querySelector('input[name="choice2"]:checked');
+  return el ? Number(el.value) : -1;
+}
+
+function check() {
+  if (locked || !story) return;
+  const raw1 = $('a1').value;
+  const isMc = phase === 'mc';
+  const raw2 = isMc ? '' : $('a2').value;
+  const choiceIdx = isMc ? selectedChoice() : -1;
+
+  // 빈 답은 틀린 횟수에 넣지 않아요.
+  if (!stripSpaces(raw1) || (isMc ? choiceIdx < 0 : !stripSpaces(raw2))) {
+    $('msg').textContent = isMc
+      ? '1번 답을 쓰고, 2번 답도 골라 보세요. (틀린 횟수는 늘지 않았어요)'
+      : '빈칸이 있어요. 두 문제 모두 답을 써 보세요. (틀린 횟수는 늘지 않았어요)';
+    flashBtn();
+    return;
+  }
+  // 같은 답을 그대로 다시 낸 것도 틀린 횟수에 넣지 않아요.
+  const key = stripSpaces(raw1) + '\n' + (isMc ? 'choice:' + choiceIdx : stripSpaces(raw2));
+  if (key === lastChecked) {
+    $('msg').textContent = '답이 그대로예요. 답을 고쳐서 다시 눌러 보세요. (틀린 횟수는 늘지 않았어요)';
+    flashBtn();
+    return;
+  }
+  lastChecked = key;
+
+  const ok1 = grade(raw1, story.answer1_keywords);
+  const ok2 = isMc
+    ? !!(mcChoices[choiceIdx] && mcChoices[choiceIdx].correct)
+    : grade(raw2, story.answer2_keywords);
+  markResult(1, ok1);
+  markResult(2, ok2);
+  if (isMc) {
+    mcChoices.forEach(function (c, i) {
+      const div = $('choice2-' + i);
+      if (!div) return;
+      div.classList.toggle('ok', ok2 && i === choiceIdx);
+      div.classList.toggle('no', !ok2 && i === choiceIdx);
+    });
+  }
+
+  if (ok1 && ok2) { succeed(); return; }
+
+  if (!ok1) fails[1]++;
+  if (!ok2) fails[2]++;
+  totalFails++;
+  if (!ok1) showHint(1);
+  if (!ok2) showHint(2);
+  $('msg').textContent = '조금 아쉬워요. ✗ 표시된 문제만 고쳐서 다시 써 보세요. (' + totalFails + '번 틀렸어요)';
+  if (totalFails >= 6) startLock();
+}
+
+// 6번 틀리면 1분 쉼. 끝나면 글부터 다시 읽고 2번이 객관식으로 바뀝니다.
+function startLock() {
+  locked = true;
+  let remain = 60;
+  const wasMc = phase === 'mc';
+  const lockMsg = $('lockMsg');
+  lockMsg.classList.remove('hidden');
+  ['a1', 'a2', 'checkBtn', 'backBtn'].forEach(function (id) { $(id).disabled = true; });
+  document.querySelectorAll('input[name="choice2"]').forEach(function (el) { el.disabled = true; });
+  const nextText = wasMc
+    ? '초 뒤에 글부터 다시 읽고, 객관식 퀴즈를 다시 풀 수 있어요.'
+    : '초 뒤에 글부터 다시 읽고, 2번이 객관식으로 바뀐 퀴즈를 풀 수 있어요.';
+  lockMsg.textContent = '많이 틀렸어요. ' + remain + nextText;
+  if (lockTimer) clearInterval(lockTimer);
+  lockTimer = setInterval(function () {
+    remain--;
+    if (remain > 0) {
+      lockMsg.textContent = '많이 틀렸어요. ' + remain + nextText;
+    } else {
+      clearInterval(lockTimer);
+      lockTimer = null;
+      phase = 'mc';
+      resetRound();
+      showOnly('story');
+    }
+  }, 1000);
+}
+
+// 통과: 바로 열지 않고 정답 공개 화면을 7초 동안 읽은 뒤 통과합니다.
+function succeed() {
+  showOnly('answers');
+  if (answerTimer) clearInterval(answerTimer);
+  let remain = 7;
+  const btn = $('passBtn');
+  const msg = $('answerWaitMsg');
+  btn.disabled = true;
+  btn.textContent = '정답을 읽었어요, 통과하기 (' + remain + '초)';
+  msg.textContent = '정답을 천천히 읽어 보세요. ' + remain + '초 뒤에 통과할 수 있어요.';
+  answerTimer = setInterval(function () {
+    remain--;
+    if (remain > 0) {
+      btn.textContent = '정답을 읽었어요, 통과하기 (' + remain + '초)';
+      msg.textContent = '정답을 천천히 읽어 보세요. ' + remain + '초 뒤에 통과할 수 있어요.';
+    } else {
+      clearInterval(answerTimer);
+      answerTimer = null;
+      btn.disabled = false;
+      btn.textContent = '정답을 읽었어요, 통과하기';
+      msg.textContent = '다 읽었으면 통과하기를 눌러 보세요.';
+    }
+  }, 1000);
+}
+
+function passAfterAnswers() {
+  if ($('passBtn').disabled) return;
+  showOnly('result');
+}
+
+async function fetchJson(url) {
+  const res = await fetch(url, { cache: 'no-cache' });
+  if (!res.ok) throw new Error(url + ' (' + res.status + ')');
+  return res.json();
+}
+
+async function loadLevel(lv) {
+  level = lv;
+  try { localStorage.setItem(LEVEL_KEY, lv); } catch (e) {}
+  document.querySelectorAll('.levels button').forEach(function (b) {
+    b.setAttribute('aria-pressed', String(b.dataset.level === lv));
+  });
+  $('loadNotice').classList.add('hidden');
+  $('loading').classList.remove('hidden');
+  try {
+    if (!manifest) manifest = await fetchJson(baseUrl() + 'data/manifest.json');
+    const info = manifest && manifest.levels && manifest.levels[lv];
+    if (!info || !info.file) throw new Error('manifest에 ' + LEVELS[lv] + ' 데이터가 없어요');
+    if (!poolCache[lv]) {
+      const v = manifest.version ? '?v=' + encodeURIComponent(manifest.version) : '';
+      const data = await fetchJson(baseUrl() + 'data/' + info.file + v);
+      const stories = Array.isArray(data) ? data : data.stories;
+      if (!Array.isArray(stories) || !stories.length) throw new Error('글이 비어 있어요');
+      poolCache[lv] = stories;
+    }
+    pool = poolCache[lv];
+    usingFallback = false;
+  } catch (err) {
+    // 불러오기 실패: 안내를 보여주고 내장 샘플 1개로 계속할 수 있게 합니다.
+    pool = [FALLBACK_STORY];
+    usingFallback = true;
+    const notice = $('loadNotice');
+    notice.textContent = '온라인 글을 불러오지 못했어요. 인터넷 연결을 확인해 보세요. '
+      + '지금은 내장된 샘플 글 1개로 체험할 수 있어요.';
+    notice.classList.remove('hidden');
+  } finally {
+    $('loading').classList.add('hidden');
+  }
+  startStory();
+}
+
+function init() {
+  let saved = null;
+  try { saved = localStorage.getItem(LEVEL_KEY); } catch (e) {}
+  if (saved && LEVELS[saved]) level = saved;
+  document.querySelectorAll('.levels button').forEach(function (b) {
+    b.addEventListener('click', function () { loadLevel(b.dataset.level); });
+  });
+  $('toQuizBtn').addEventListener('click', showQuiz);
+  $('backBtn').addEventListener('click', goBack);
+  $('checkBtn').addEventListener('click', check);
+  $('passBtn').addEventListener('click', passAfterAnswers);
+  $('nextBtn').addEventListener('click', startStory);
+  loadLevel(level);
+}
+
+// 모바일에서 입력창에 커서(키보드)가 열린 채 버튼을 누르면 첫 탭이
+// 키보드 닫힘으로 쓰여 click이 사라지는 경우가 있어, 누르기 시작한
+// 버튼을 손 뗄 때 한 번만 실행합니다. (시제품 v2와 같은 처리)
+(function () {
+  if (typeof document === 'undefined') return;
+  let pendingTap = null;
+  let suppressBtn = null;
+  let suppressUntil = 0;
+  let syntheticClick = false;
+
+  document.addEventListener('pointerdown', function (e) {
+    const btn = e.target.closest ? e.target.closest('button') : null;
+    if (!btn || btn.disabled) { pendingTap = null; return; }
+    pendingTap = { btn: btn, id: e.pointerId, x: e.clientX, y: e.clientY };
+  }, true);
+
+  document.addEventListener('pointercancel', function () { pendingTap = null; }, true);
+
+  document.addEventListener('pointerup', function (e) {
+    if (!pendingTap || pendingTap.id !== e.pointerId) return;
+    const btn = pendingTap.btn;
+    const moved = Math.hypot(e.clientX - pendingTap.x, e.clientY - pendingTap.y);
+    pendingTap = null;
+    if (moved > 24 || btn.disabled) return;
+    suppressBtn = btn;
+    suppressUntil = Date.now() + 700;
+    if (document.activeElement && document.activeElement !== btn) {
+      document.activeElement.blur();
+    }
+    syntheticClick = true;
+    btn.click();
+    syntheticClick = false;
+  }, true);
+
+  document.addEventListener('click', function (e) {
+    if (syntheticClick) return;
+    const btn = e.target.closest ? e.target.closest('button') : null;
+    if (btn && btn === suppressBtn && Date.now() < suppressUntil) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+})();
+
+if (typeof document !== 'undefined') {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+}
+</script>
+</body>
+</html>
