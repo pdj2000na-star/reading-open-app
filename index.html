@@ -10,13 +10,13 @@
   main{max-width:680px;margin:auto;padding:12px 14px}
   article,section.card{background:#fff;border-radius:16px;padding:16px 18px;line-height:1.8;font-size:19px}
   h1{margin:4px 0 6px;font-size:26px} h1+p{margin:0 0 12px} h2{margin:2px 0 8px} article p{margin:8px 0}
-  button{background:#4a7dff;color:#fff;border:0;border-radius:12px;padding:14px 18px;font-size:18px;width:100%;margin-top:12px;transition:background .2s;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  button{background:#2f5fe0;color:#fff;border:0;border-radius:12px;padding:14px 18px;font-size:18px;width:100%;margin-top:12px;transition:background .2s;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   button:active{transform:scale(.99)}
   button:disabled{opacity:.55;cursor:default}
-  button.secondary{background:#888}
+  button.secondary{background:#555}
   .levels{display:flex;gap:8px;margin:0 0 12px}
   .levels button{flex:1;margin-top:0;background:#fff;color:#333;border:2px solid #ccc}
-  .levels button[aria-pressed="true"]{background:#4a7dff;color:#fff;border-color:#4a7dff;font-weight:bold}
+  .levels button[aria-pressed="true"]{background:#2f5fe0;color:#fff;border-color:#2f5fe0;font-weight:bold}
   input[type=text]{width:100%;padding:14px;font-size:18px;border:2px solid #ccc;border-radius:12px;margin:8px 0 4px}
   input.ok{border-color:#2e9e4f;background:#eefaf1}
   input.no{border-color:#d9534f;background:#fdf0f0}
@@ -38,7 +38,10 @@
   .shake{animation:shake .3s}
   .story-illustration{display:block;width:100%;max-width:560px;height:min(30vh,210px);object-fit:cover;object-position:center 42%;margin:6px auto 10px;border-radius:12px}
   .illustration-placeholder{display:flex;align-items:center;justify-content:center;width:100%;max-width:560px;height:min(22vh,150px);margin:6px auto 10px;border:2px dashed #cfc8b8;border-radius:12px;background:#faf7ef;color:#999;font-size:16px}
-  #status{color:#666;font-size:15px;margin:0 0 10px}
+  .lock-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+  .lock-card{background:#fff;border-radius:16px;padding:28px 24px;max-width:420px;width:100%;text-align:center;line-height:1.7;font-size:19px}
+  .lock-card strong{font-size:22px}
+  #status{color:#555;font-size:15px;margin:0 0 10px}
 </style>
 </head>
 <body>
@@ -58,7 +61,6 @@
   <article id="story" class="hidden">
     <h2 id="storyTitle"></h2>
     <img id="storyImage" class="story-illustration hidden" alt="">
-    <div id="illustrationPlaceholder" class="illustration-placeholder">삽화가 들어갈 자리예요</div>
     <div id="storyBody"></div>
     <p id="phaseNotice" class="notice hidden">이번에는 2번 문제가 객관식으로 바뀌었어요. 알맞은 답을 골라 보세요.</p>
     <button type="button" id="toQuizBtn">다 읽었어요, 퀴즈 풀기</button>
@@ -67,12 +69,12 @@
   <section id="quiz" class="card hidden">
     <h2>퀴즈</h2>
     <label for="a1" id="q1Label"></label>
-    <input type="text" id="a1" placeholder="답을 써 보세요" autocomplete="off">
+    <input type="text" id="a1" placeholder="답을 써 보세요" autocomplete="off" maxlength="80" enterkeyhint="next">
     <p id="fb1" class="fb"></p>
     <p id="hint1" class="hint hidden"></p>
 
     <label for="a2" id="q2Label"></label>
-    <input type="text" id="a2" placeholder="답을 써 보세요" autocomplete="off">
+    <input type="text" id="a2" placeholder="답을 써 보세요" autocomplete="off" maxlength="80" enterkeyhint="done">
     <div id="choices" class="hidden"></div>
     <p id="fb2" class="fb"></p>
     <p id="hint2" class="hint hidden"></p>
@@ -97,6 +99,9 @@
     <button type="button" class="secondary" id="nextBtn">다른 글 읽기</button>
   </section>
 </main>
+<div id="lockOverlay" class="lock-overlay hidden" role="alertdialog" aria-modal="true" aria-labelledby="lockTitle">
+  <div class="lock-card"><strong id="lockTitle">조금 쉬어 가요</strong><p id="lockOverlayMsg"></p></div>
+</div>
 
 <script>
 // ============================================================
@@ -158,15 +163,28 @@ function shuffle(arr) {
   return a;
 }
 
-// 채점: 공백을 모두 지운 답 안에 정답 키워드(공백 제거)가 들어 있으면 정답.
-// 키워드가 여러 개면 그중 하나만 들어 있어도 정답이에요.
+// 채점: 공백 제거 후 키워드 포함이 정답. 단 1글자 키워드는 조사·어미를 뗀 뒤
+// 완전 일치할 때만 정답으로 해 "마음으로" 같은 답이 '음'에 걸리지 않게 합니다.
+function stripEndings(v) {
+  const endings = ['이에요','예요','입니다','이야','이다','이에','으로','에서','에게','을','를','이','가','은','는','도','만','로','에','의'];
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const e of endings) {
+      if (v.length > e.length && v.endsWith(e)) { v = v.slice(0, -e.length); changed = true; break; }
+    }
+  }
+  return v;
+}
 function grade(raw, keywords) {
-  const v = stripSpaces(raw);
-  if (!v) return false;
+  const v = stripSpaces(raw).replace(/[.!?~]/g, '');
+  if (!v || v.length > 80) return false;
   const list = Array.isArray(keywords) ? keywords : [keywords];
   return list.some(function (k) {
     const key = stripSpaces(k);
-    return key && v.includes(key);
+    if (!key) return false;
+    if (key.length === 1) return stripEndings(v) === key;
+    return v.includes(key);
   });
 }
 
@@ -220,11 +238,9 @@ function renderStory() {
     img.src = url;
     img.alt = (story.title || '') + ' 삽화';
     img.classList.remove('hidden');
-    $('illustrationPlaceholder').classList.add('hidden');
   } else {
     img.removeAttribute('src');
     img.classList.add('hidden');
-    $('illustrationPlaceholder').classList.remove('hidden');
   }
   const body = $('storyBody');
   body.textContent = '';
@@ -262,6 +278,7 @@ function resetRound() {
   document.querySelectorAll('.choice').forEach(function (el) { el.classList.remove('ok', 'no'); });
   ['fb1', 'fb2'].forEach(function (id) { const el = $(id); el.textContent = ''; el.className = 'fb'; });
   ['hint1', 'hint2', 'lockMsg'].forEach(function (id) { $(id).classList.add('hidden'); });
+  $('lockOverlay').classList.add('hidden');
   $('msg').textContent = '';
   ['checkBtn', 'backBtn'].forEach(function (id) { $(id).disabled = false; });
   $('backBtn').classList.remove('hidden');
@@ -281,15 +298,29 @@ function applyPhase() {
 
 function buildChoices() {
   const correct = story.answer2_display || '';
-  const others = shuffle(pool.filter(function (s) {
-    return s.id !== story.id && s.answer2_display && s.answer2_display !== correct;
-  })).slice(0, 2).map(function (s) { return s.answer2_display; });
+  const norm = function (t) { return stripSpaces(t); };
+  const seen = new Set([norm(correct)]);
+  const picked = [];
+  const candidates = pool.filter(function (s) {
+    return s.id !== story.id && s.answer2_display;
+  }).sort(function (a, b) {
+    return Math.abs(a.answer2_display.length - correct.length) - Math.abs(b.answer2_display.length - correct.length);
+  });
+  // 중복, 정답과 서로 포함되는 보기, 너무 긴 보기는 제외하고 길이가 비슷한 것부터 고릅니다.
+  for (const s of shuffle(candidates.slice(0, 30)).concat(candidates.slice(30))) {
+    if (picked.length >= 2) break;
+    const t = s.answer2_display;
+    if (t.length > 30 || seen.has(norm(t))) continue;
+    if (norm(t).includes(norm(correct)) || norm(correct).includes(norm(t))) continue;
+    if (picked.some(function (x) { return norm(x).includes(norm(t)) || norm(t).includes(norm(x)); })) continue;
+    seen.add(norm(t)); picked.push(t);
+  }
   FALLBACK_DISTRACTORS.forEach(function (d) {
-    if (others.length < 2 && d !== correct && !others.includes(d)) others.push(d);
+    if (picked.length < 2 && d !== correct && !picked.includes(d)) picked.push(d);
   });
   mcChoices = shuffle(
     [{ text: correct, correct: true }].concat(
-      others.map(function (t) { return { text: t, correct: false }; })
+      picked.map(function (t) { return { text: t, correct: false }; })
     )
   );
   const box = $('choices');
@@ -393,6 +424,10 @@ function check() {
   const raw2 = isMc ? '' : $('a2').value;
   const choiceIdx = isMc ? selectedChoice() : -1;
 
+  if (stripSpaces(raw1).length > 80 || stripSpaces(raw2).length > 80) {
+    $('msg').textContent = '답이 너무 길어요. 핵심만 짧게 써 보세요. (틀린 횟수는 늘지 않았어요)';
+    flashBtn(); return;
+  }
   // 빈 답은 틀린 횟수에 넣지 않아요.
   if (!stripSpaces(raw1) || (isMc ? choiceIdx < 0 : !stripSpaces(raw2))) {
     $('msg').textContent = isMc
@@ -436,7 +471,8 @@ function check() {
   if (totalFails >= 6) startLock();
 }
 
-// 6번 틀리면 1분 쉼. 끝나면 글부터 다시 읽고 2번이 객관식으로 바뀝니다.
+// 확정 규칙: 총 6회 오답은 제출 1회당 1회로 셉니다. 6번 틀리면 1분 쉼.
+// 끝나면 글부터 다시 읽고 2번이 객관식으로 바뀌며, 글 다시 보기는 라운드당 1회로 초기화됩니다.
 function startLock() {
   locked = true;
   let remain = 60;
@@ -449,11 +485,14 @@ function startLock() {
     ? '초 뒤에 글부터 다시 읽고, 객관식 퀴즈를 다시 풀 수 있어요.'
     : '초 뒤에 글부터 다시 읽고, 2번이 객관식으로 바뀐 퀴즈를 풀 수 있어요.';
   lockMsg.textContent = '많이 틀렸어요. ' + remain + nextText;
+  $('lockOverlayMsg').textContent = lockMsg.textContent;
+  $('lockOverlay').classList.remove('hidden');
   if (lockTimer) clearInterval(lockTimer);
   lockTimer = setInterval(function () {
     remain--;
     if (remain > 0) {
       lockMsg.textContent = '많이 틀렸어요. ' + remain + nextText;
+      $('lockOverlayMsg').textContent = lockMsg.textContent;
     } else {
       clearInterval(lockTimer);
       lockTimer = null;
@@ -547,6 +586,23 @@ function init() {
   $('checkBtn').addEventListener('click', check);
   $('passBtn').addEventListener('click', passAfterAnswers);
   $('nextBtn').addEventListener('click', startStory);
+  $('a1').addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    if (phase === 'mc') check(); else $('a2').focus();
+  });
+  $('a2').addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter') return;
+    e.preventDefault(); check();
+  });
+  ['a1', 'a2'].forEach(function (id) {
+    ['paste', 'drop'].forEach(function (ev) {
+      $(id).addEventListener(ev, function (e) {
+        e.preventDefault();
+        $('msg').textContent = '붙여넣지 말고, 읽은 내용을 직접 써 보세요.';
+      });
+    });
+  });
   loadLevel(level);
 }
 
