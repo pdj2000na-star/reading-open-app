@@ -555,8 +555,10 @@ async function loadLevel(lv) {
     if (!poolCache[lv]) {
       const v = manifest.version ? '?v=' + encodeURIComponent(manifest.version) : '';
       const data = await fetchJson(baseUrl() + 'data/' + info.file + v);
-      const stories = Array.isArray(data) ? data : data.stories;
-      if (!Array.isArray(stories) || !stories.length) throw new Error('글이 비어 있어요');
+      const rawStories = Array.isArray(data) ? data : data.stories;
+      if (!Array.isArray(rawStories) || !rawStories.length) throw new Error('글이 비어 있어요');
+      const stories = rawStories.filter(s => !s.publishAt || Date.now() >= Date.parse(s.publishAt));
+      if (!stories.length) throw new Error('공개된 글이 없어요');
       poolCache[lv] = stories;
     }
     pool = poolCache[lv];

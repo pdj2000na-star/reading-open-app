@@ -1,21 +1,21 @@
 {
- "version": "2026-12-31.1",
+ "version": "2026-12-31.2",
  "updated_at": "2026-12-31",
  "levels": {
   "elementary3": {
    "label": "초3",
    "file": "elementary3.json",
-   "count": 100
+   "count": 105
   },
   "elementary5": {
    "label": "초5",
    "file": "elementary5.json",
-   "count": 100
+   "count": 105
   },
   "middle2": {
    "label": "중2",
    "file": "middle2.json",
-   "count": 100
+   "count": 105
   }
  }
 }
