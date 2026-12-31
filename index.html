@@ -218,7 +218,7 @@ function pickStory() {
 }
 
 function imageUrlOf(s) {
-  const fields = ['illustration_url', 'image_url', 'illustration', 'image', 'img_url', 'picture_url'];
+  const fields = ['illustration_url', 'image_url', 'illustration', 'image', 'img_url', 'picture_url', 'illustration_file'];
   for (const f of fields) {
     const v = s[f];
     if (typeof v === 'string' && v.trim()) {
@@ -235,6 +235,7 @@ function renderStory() {
   const img = $('storyImage');
   const url = imageUrlOf(story);
   if (url) {
+    img.onerror = function () { img.classList.add('hidden'); };
     img.src = url;
     img.alt = (story.title || '') + ' 삽화';
     img.classList.remove('hidden');

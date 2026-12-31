@@ -10,6 +10,7 @@
 reading-app-online/
 ├── index.html            # 화면 + 규칙 (데이터 주소 설정은 맨 위 DATA_BASE_URL)
 ├── README.md
+├── illustrations/        # 삽화 300장 (수준별 100장, illustrations/<id>.webp)
 └── data/
     ├── manifest.json     # 수준별 파일 이름·개수·버전·업데이트일
     ├── elementary3.json  # 초3 글 모음
@@ -92,7 +93,8 @@ const DATA_BASE_URL = '';
 | `answer1_display`, `answer2_display` | 정답 공개 때 보여줄 문장. 2번 객관식 선택지에도 사용 |
 | `hints1`, `hints2` | 문제별 힌트 목록. 그 문제를 2회 틀린 뒤부터 차례로 표시 |
 | `illustration_prompt` | 삽화 생성용 메모. 화면에는 표시하지 않음 |
-| `illustration_url` (선택) | 삽화 이미지 주소. 있으면 삽화 자리에 표시, 없으면 자리 표시만 나옴. 상대경로면 `DATA_BASE_URL` 기준으로 불러옴 |
+| `illustration_file` | 삽화 파일 경로 (`illustrations/<id>.webp`, 300편 전부). 앱은 내장 assets를 먼저 쓰고, 웹은 이 폴더에서 불러옴. 로드 실패 시 삽화 영역 숨김 |
+| `illustration_url` (선택) | 삽화 이미지 주소. 있으면 `illustration_file`보다 먼저 사용. 상대경로면 `DATA_BASE_URL` 기준으로 불러옴 |
 
 ## 규칙 요약
 
