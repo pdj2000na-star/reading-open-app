@@ -1,6 +1,6 @@
 {
  "level": "elementary3",
- "count": 105,
+ "count": 110,
  "stories": [
   {
    "id": "e3-001",
@@ -3040,6 +3040,151 @@
    "quiz2": "모이통을 나뭇가지 높은 곳에 매단 이유는 무엇인가요? 이유를 적어 보세요.",
    "source_type": "ai_generated_original",
    "title": "높은 곳에 매단 저녁상"
+  },
+  {
+   "id": "e3-106",
+   "level": "elementary3",
+   "title": "한 짝을 찾아서",
+   "body": "민지는 학교에서 돌아오는 길에 손이 시려 주머니를 뒤졌어요. 왼쪽 장갑은 있는데 오른쪽 장갑이 없었지요. 아침에 끼었던 빨간 장갑 한 짝이 어디로 갔을까요? 민지는 왔던 길을 천천히 되돌아 걸으며 발자국 옆을 살펴보았어요. 문방구 앞에도, 횡단보도 옆에도 장갑은 보이지 않았지요. 바람이 불 때마다 손끝이 더욱 시려 왔어요.\n\n놀이터 벤치 아래에서 빨간 실이 살짝 보였어요. 가까이 가 보니 잃어버린 장갑이 눈 위에 떨어져 있었지요. 아마 그네를 타다가 떨어뜨린 모양이었어요. 민지는 장갑을 툭툭 털고 두 손에 꼭 끼었어요. 손이 금세 따뜻해졌고, 집으로 가는 발걸음도 한결 가벼워졌답니다. 이제는 장갑을 잃어버리지 않게 조심해야겠다고 생각했어요.",
+   "quiz1": "민지는 손이 시려 처음에 어디를 뒤졌나요? 한 단어로 답해 보세요.",
+   "answer1_keywords": [
+    "주머니"
+   ],
+   "answer1_display": "주머니",
+   "hints1": [
+    "옷에 달려 있어 손을 넣을 수 있는 곳이에요.",
+    "장갑 한 짝이 들어 있던 곳을 떠올려 보세요.",
+    "민지가 손이 시려 뒤진 곳이에요."
+   ],
+   "quiz2": "민지가 잃어버린 장갑을 찾은 곳은 어디인가요? 이야기에 나온 장소를 떠올려 답해 보세요.",
+   "answer2_keywords": [
+    "벤치 아래"
+   ],
+   "answer2_display": "놀이터 벤치 아래",
+   "hints2": [
+    "놀이터에서 앉아 쉴 수 있는 곳 아래였어요.",
+    "빨간 실이 살짝 보인 곳을 떠올려 보세요.",
+    "눈 위에 떨어진 장갑이 있던 자리예요."
+   ],
+   "illustration_prompt": "A young Korean elementary school girl in a winter coat finding a single red mitten in the snow under a playground bench, warm children's book illustration, no text",
+   "publishAt": "2027-01-02T05:00:00+09:00",
+   "source_type": "ai_generated_original"
+  },
+  {
+   "id": "e3-107",
+   "level": "elementary3",
+   "title": "버스 창가의 그림",
+   "body": "아침 버스는 사람들로 가득했고 유리창에는 하얀 김이 서려 있었어요. 준호는 창가에 앉아 손가락으로 동그란 원을 그렸지요. 그 안에 눈 두 개와 웃는 입을 그리니 귀여운 얼굴이 되었어요. 옆자리 누나가 보고 살며시 웃자 준호도 기분이 좋아졌지요. 엄마도 그림을 보고 엄지를 들어 보였어요. 손가락 끝이 조금 차가웠지만 재미있었어요.\n\n버스가 흔들릴 때마다 그림도 조금씩 흔들렸어요. 준호는 얼굴 옆에 작은 별과 구름도 그렸지요. 정류장에 가까워지자 그림은 천천히 흐려졌어요. 내릴 때가 되자 그림은 사라졌지만, 준호의 마음에는 따뜻한 웃음이 남아 있었답니다. 다음에도 김 서린 창을 만나면 또 그림을 그리고 싶었어요.",
+   "quiz1": "엄마는 그림을 보고 무엇을 들어 보였나요? 한 단어로 답해 보세요.",
+   "answer1_keywords": [
+    "엄지"
+   ],
+   "answer1_display": "엄지",
+   "hints1": [
+    "손가락 중 가장 굵은 부분이에요.",
+    "잘했다는 뜻으로 들어 보일 수 있어요.",
+    "엄마가 그림을 보고 들어 보인 것을 떠올려 보세요."
+   ],
+   "quiz2": "그림이 사라진 뒤에도 준호의 마음에 남은 것은 무엇인가요? 이야기에 나온 말을 떠올려 답해 보세요.",
+   "answer2_keywords": [
+    "따뜻한 웃음"
+   ],
+   "answer2_display": "따뜻한 웃음",
+   "hints2": [
+    "그림은 사라졌지만 기분 좋은 마음이 남았어요.",
+    "준호가 버스를 타고 느낀 기분을 떠올려 보세요.",
+    "얼굴에 번지는 기분 좋은 표정과 관련이 있어요."
+   ],
+   "illustration_prompt": "A young Korean boy drawing a smiling face with his finger on a foggy bus window on a winter morning, cozy children's book illustration, no text",
+   "publishAt": "2027-01-02T05:00:00+09:00",
+   "source_type": "ai_generated_original"
+  },
+  {
+   "id": "e3-108",
+   "level": "elementary3",
+   "title": "씨앗 봉투 정리하기",
+   "body": "할머니는 식탁 위에 작은 봉투들을 쭉 늘어놓았어요. 봉투마다 씨앗이 조금씩 들어 있었지요. 수아는 봉투에 적힌 글자를 천천히 읽으며 상추, 토마토, 해바라기 순서로 정리했어요. 씨앗 모양도 서로 달라서 동그란 것도 있고 길쭉한 것도 있었지요. 손바닥에 올려 보니 아주 가벼웠어요.\n\n아직 추운 겨울이라 씨앗을 심을 수는 없었어요. 그래도 수아는 봄에 심을 자리를 그림으로 그려 보았지요. 화분에는 토마토를, 마당 한쪽에는 해바라기를 심기로 했어요. 작은 씨앗이 자라날 모습을 생각하니 마음이 벌써 따뜻해졌답니다. 할머니와 수아는 봉투를 상자에 넣어 조심스럽게 보관했어요. 봄이 빨리 오면 좋겠어요.",
+   "quiz1": "수아가 마당 한쪽에 심기로 한 것은 무엇인가요? 한 단어로 답해 보세요.",
+   "answer1_keywords": [
+    "해바라기"
+   ],
+   "answer1_display": "해바라기",
+   "hints1": [
+    "크고 노란 꽃이 피는 식물이에요.",
+    "해처럼 생긴 꽃을 떠올려 보세요.",
+    "마당 한쪽에 심기로 한 씨앗의 이름이에요."
+   ],
+   "quiz2": "할머니와 수아는 씨앗 봉투를 어떻게 보관했나요? 이야기에 나온 말을 떠올려 답해 보세요.",
+   "answer2_keywords": [
+    "조심스럽게 보관"
+   ],
+   "answer2_display": "조심스럽게 보관",
+   "hints2": [
+    "봉투가 찢어지지 않게 아끼는 마음으로 넣었어요.",
+    "소중한 물건을 다룰 때의 태도를 떠올려 보세요.",
+    "상자에 넣을 때 천천히, 살살 다루는 모습이에요."
+   ],
+   "illustration_prompt": "A young Korean girl and her grandmother sorting small seed packets on a kitchen table in winter, dreaming of spring planting, gentle children's book illustration, no text",
+   "publishAt": "2027-01-02T05:00:00+09:00",
+   "source_type": "ai_generated_original"
+  },
+  {
+   "id": "e3-109",
+   "level": "elementary3",
+   "title": "우체통 옆 작은 손님들",
+   "body": "우체통 옆 전봇대 아래에는 참새 두 마리가 앉아 있었어요. 지우는 멀리서 조용히 바라보았지요. 참새들은 고개를 갸웃거리며 바닥의 부스러기를 콕콕 쪼았어요. 작은 발로 폴짝폴짝 뛰는 모습이 꼭 춤을 추는 것 같았지요. 지우는 숨을 죽이고 한 걸음도 움직이지 않았어요. 혹시 참새들이 놀라서 날아가 버릴까 봐 걱정되었기 때문이지요.\n\n한 마리가 날개를 파닥이자 다른 한 마리도 따라 날아올랐어요. 두 마리는 전깃줄에 나란히 앉아 짹짹 울었지요. 지우는 참새들이 서로 이야기하는 것 같아 살며시 웃었답니다. 집으로 돌아가면서도 그 귀여운 소리가 귓가에 맴도는 것 같았어요. 내일도 같은 자리에서 참새들을 만날 수 있으면 좋겠다고 생각했어요.",
+   "quiz1": "참새 두 마리는 날아올라 어디에 나란히 앉았나요? 한 단어로 답해 보세요.",
+   "answer1_keywords": [
+    "전깃줄"
+   ],
+   "answer1_display": "전깃줄",
+   "hints1": [
+    "전봇대와 전봇대 사이를 잇는 줄이에요.",
+    "새들이 자주 앉아 쉬는 높은 곳이에요.",
+    "날아오른 참새들이 나란히 앉은 곳이에요."
+   ],
+   "quiz2": "참새들은 바닥에서 무엇을 콕콕 쪼았나요? 이야기에 나온 말을 떠올려 답해 보세요.",
+   "answer2_keywords": [
+    "부스러기"
+   ],
+   "answer2_display": "부스러기",
+   "hints2": [
+    "먹고 남은 작은 조각들을 떠올려 보세요.",
+    "참새들이 바닥에서 콕콕 쪼던 것이에요.",
+    "아주 작은 먹을거리 조각이에요."
+   ],
+   "illustration_prompt": "Two small sparrows beside a red mailbox and a utility pole, watched quietly from a distance by a young Korean child, soft children's book illustration, no text",
+   "publishAt": "2027-01-02T05:00:00+09:00",
+   "source_type": "ai_generated_original"
+  },
+  {
+   "id": "e3-110",
+   "level": "elementary3",
+   "title": "산책 뒤 깨끗한 발",
+   "body": "산책을 마치고 돌아온 보리는 현관에서 꼬리를 흔들었어요. 발에는 흙이 묻어 있었지요. 태오는 따뜻한 물에 수건을 적셔 보리의 발을 하나씩 닦아 주었어요. 발가락 사이까지 살살 닦으니 흙이 조금씩 떨어졌지요. 공원에서 뛰어놀 때 묻은 마른 풀잎도 수건에 붙어 나왔어요. 태오는 보리가 아프지 않게 힘을 빼고 천천히 닦았답니다.\n\n보리는 처음에는 발을 살짝 뺐지만 곧 가만히 앉았어요. 다 닦고 나자 발바닥이 뽀송뽀송해졌지요. 태오는 보리에게 잘했다고 말하며 머리를 쓰다듬어 주었답니다. 보리는 물그릇에서 물을 마시고 자기 방석에 편안히 누웠어요. 깨끗해진 발로 집 안을 돌아다녀도 이제 걱정이 없었지요.",
+   "quiz1": "보리는 물을 마신 뒤 어디에 편안히 누웠나요? 한 단어로 답해 보세요.",
+   "answer1_keywords": [
+    "방석"
+   ],
+   "answer1_display": "방석",
+   "hints1": [
+    "보리가 편히 눕는 푹신한 자리예요.",
+    "자기 자리라고 할 수 있는 곳이에요.",
+    "물을 마신 뒤 보리가 누운 곳을 떠올려 보세요."
+   ],
+   "quiz2": "다 닦고 난 보리의 발바닥은 어떻게 되었나요? 이야기에 나온 말을 떠올려 답해 보세요.",
+   "answer2_keywords": [
+    "뽀송뽀송"
+   ],
+   "answer2_display": "뽀송뽀송",
+   "hints2": [
+    "물기가 없어 보송한 느낌을 떠올려 보세요.",
+    "깨끗이 닦인 발바닥의 상태를 말해요.",
+    "같은 말이 두 번 이어지는 표현이에요."
+   ],
+   "illustration_prompt": "A young Korean boy gently wiping his small dog's muddy paws with a warm towel at the front door after a walk, heartwarming children's book illustration, no text",
+   "publishAt": "2027-01-02T05:00:00+09:00",
+   "source_type": "ai_generated_original"
   }
  ]
 }
