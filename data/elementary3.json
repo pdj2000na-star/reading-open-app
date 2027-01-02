@@ -1,6 +1,6 @@
 {
  "level": "elementary3",
- "count": 110,
+ "count": 115,
  "stories": [
   {
    "id": "e3-001",
@@ -3184,6 +3184,152 @@
    ],
    "illustration_prompt": "A young Korean boy gently wiping his small dog's muddy paws with a warm towel at the front door after a walk, heartwarming children's book illustration, no text",
    "publishAt": "2027-01-02T05:00:00+09:00",
+   "source_type": "ai_generated_original"
+  },
+  {
+   "id": "e3-111",
+   "level": "elementary3",
+   "title": "우유 상자가 가벼워지는 법",
+   "body": "점심시간이 끝나자 교실 뒤쪽에 빈 우유갑이 잔뜩 쌓였어요. 오늘은 준호가 정리 당번이었지요. 혼자 상자를 들려니 무겁고, 우유갑이 자꾸 옆으로 쓰러졌어요. 그때 옆자리 서연이가 말했어요. \"내가 상자 한쪽을 잡아 줄게.\" 두 사람은 우유갑을 차곡차곡 세워 담았어요.\n\n상자가 가득 차자 준호와 서연이는 양쪽 손잡이를 하나씩 잡고 천천히 걸었어요. 복도에서는 뛰지 않고, 모퉁이에서는 서로 \"천천히\" 하고 말해 주었지요. 분리수거함에 상자를 내려놓자 선생님이 웃으며 말씀하셨어요. \"함께 들면 무거운 일도 가벼워지는구나.\" 준호는 서연이에게 고맙다고 말했고, 두 사람은 가벼운 발걸음으로 교실로 돌아왔어요.",
+   "quiz1": "준호가 오늘 당번으로 맡은 일은 무엇이었나요? 빈 우유갑을 모으는 일의 이름을 떠올려 한 단어로 답해 보세요.",
+   "answer1_keywords": [
+    "정리"
+   ],
+   "answer1_display": "정리",
+   "hints1": [
+    "교실 뒤쪽에 쌓인 것을 치우는 일이에요.",
+    "준호가 오늘 맡은 당번의 이름과 이어져요.",
+    "우유갑을 상자에 담는 일이에요."
+   ],
+   "quiz2": "준호와 서연이가 상자를 옮길 때 모퉁이에서 서로 해 준 말은 무엇인가요? 두 사람이 조심한 모습을 떠올려 답해 보세요.",
+   "answer2_keywords": [
+    "천천히"
+   ],
+   "answer2_display": "천천히",
+   "hints2": [
+    "뛰지 말고 조심하자는 뜻이에요.",
+    "복도를 걸을 때 서로 말해 주었어요.",
+    "빠르지 않게 가자는 말이에요."
+   ],
+   "illustration_prompt": "Two Korean elementary school children carrying a box of empty milk cartons together in a school hallway, warm children's book illustration, no text",
+   "publishAt": "2027-01-03T05:00:00+09:00",
+   "source_type": "ai_generated_original"
+  },
+  {
+   "id": "e3-112",
+   "level": "elementary3",
+   "title": "토끼 그림이 기다린 자리",
+   "body": "하은이는 도서관에서 빌린 그림책을 읽다가 깜짝 놀랐어요. 책 사이에 노란 책갈피가 끼어 있었기 때문이지요. 책갈피에는 토끼 그림과 함께 \"여기까지 읽었어요\"라고 적혀 있었어요. 아마 먼저 빌린 친구가 깜빡 두고 간 모양이었어요.\n\n하은이는 책을 다 읽은 뒤 사서 선생님께 책갈피를 보여 드렸어요. 선생님은 분실물 상자에 넣으며 말씀하셨어요. \"주인이 찾으러 오면 바로 돌려줄 수 있겠구나.\" 하은이는 그날 빌린 책을 집에 가져가 동생에게도 읽어 주었어요. 토끼가 숲속에서 길을 찾는 이야기라 동생도 무척 재미있어했지요. 며칠 뒤, 하은이는 도서관 입구에서 자기 책갈피를 찾았다며 기뻐하는 언니를 보았어요. 하은이는 마음이 따뜻해졌고, 자기 물건도 잘 챙기겠다고 생각했어요.",
+   "quiz1": "하은이가 빌린 그림책 사이에서 발견한 것은 무엇인가요? 토끼 그림이 그려진 물건을 한 단어로 답해 보세요.",
+   "answer1_keywords": [
+    "책갈피"
+   ],
+   "answer1_display": "책갈피",
+   "hints1": [
+    "읽던 곳을 표시하는 얇은 물건이에요.",
+    "노란색에 토끼 그림이 있었어요.",
+    "책 사이에 끼어 있었어요."
+   ],
+   "quiz2": "사서 선생님은 하은이가 가져온 물건을 어디에 넣었나요? 주인이 찾으러 올 때를 생각해 답해 보세요.",
+   "answer2_keywords": [
+    "분실물 상자"
+   ],
+   "answer2_display": "분실물 상자",
+   "hints2": [
+    "잃어버린 물건을 모아 두는 곳이에요.",
+    "주인이 오면 돌려주려고 넣었어요.",
+    "도서관에 있는 상자예요."
+   ],
+   "illustration_prompt": "A Korean elementary school girl finding a yellow rabbit bookmark inside a library picture book, warm children's book illustration, no text",
+   "publishAt": "2027-01-03T05:00:00+09:00",
+   "source_type": "ai_generated_original"
+  },
+  {
+   "id": "e3-113",
+   "level": "elementary3",
+   "title": "눈썰매 줄에서 생긴 일",
+   "body": "토요일 아침, 도윤이는 아빠와 함께 동네 눈썰매장에 갔어요. 언덕 위에는 벌써 많은 아이들이 줄을 서 있었지요. 도윤이는 빨리 타고 싶어 발을 동동 굴렀어요. 그때 앞에 서 있던 작은 동생이 썰매 끈을 놓쳐 썰매가 옆으로 미끄러졌어요.\n\n도윤이는 얼른 썰매를 잡아 동생에게 건네주었어요. 동생은 \"고마워요\" 하고 웃었고, 뒤에 있던 아이들도 길을 조금씩 비켜 주었지요. 아빠는 뒤에서 그 모습을 보며 엄지를 들어 보이셨어요. 도윤이는 쑥스러웠지만 기분이 좋았지요. 드디어 차례가 되어 언덕을 내려올 때, 도윤이는 바람보다 더 신나는 기분이었어요. 기다리는 동안 친구를 도운 일이 썰매만큼이나 즐거웠기 때문이에요.",
+   "quiz1": "도윤이가 눈썰매장에서 빨리 타고 싶어 한 행동은 무엇인가요? 발로 한 모습을 떠올려 답해 보세요.",
+   "answer1_keywords": [
+    "발을 동동"
+   ],
+   "answer1_display": "발을 동동 굴렀어요",
+   "hints1": [
+    "기다리기 답답할 때 발로 하는 모습이에요.",
+    "줄을 서서 차례를 기다릴 때 했어요.",
+    "빨리 타고 싶은 마음이 드러났어요."
+   ],
+   "quiz2": "작은 동생이 놓친 것을 도윤이는 어떻게 했나요? 동생이 고맙다고 한 까닭을 떠올려 답해 보세요.",
+   "answer2_keywords": [
+    "잡아",
+    "건네주었어요"
+   ],
+   "answer2_display": "썰매를 잡아 건네주었어요",
+   "hints2": [
+    "옆으로 미끄러지는 것을 붙잡았어요.",
+    "동생 손에 다시 쥐여 주었어요.",
+    "그래서 동생이 고맙다고 했어요."
+   ],
+   "illustration_prompt": "A Korean boy helping a younger child catch a runaway sled at a snowy sledding hill, warm children's book illustration, no text",
+   "publishAt": "2027-01-03T05:00:00+09:00",
+   "source_type": "ai_generated_original"
+  },
+  {
+   "id": "e3-114",
+   "level": "elementary3",
+   "title": "종이비행기와 오후 바람",
+   "body": "지우는 색종이로 종이비행기를 접어 공원으로 나갔어요. 처음에는 비행기가 코앞에 툭 떨어졌지요. 지우는 날개를 조금 펴고, 코 부분을 살짝 눌러 다시 던졌어요. 이번에는 비행기가 나무 쪽으로 빙글빙글 날아갔어요.\n\n그때 오후 바람이 살랑 불어왔어요. 지우는 바람이 부는 쪽을 바라보며 비행기의 방향을 바꾸어 던졌지요. 비행기는 바람을 타고 운동장을 가로질러 멀리 날아갔어요. 비행기는 풀밭 위에 사뿐히 내려앉았어요. 지우는 손뼉을 치며 쫓아갔고, 떨어진 비행기를 주워 다시 접힌 곳을 폈어요. 잘 날지 않을 때는 모양을 조금씩 바꾸어 보는 것도 좋은 방법이라는 걸 알았답니다.",
+   "quiz1": "지우가 처음에 종이비행기를 고칠 때 조금 편 것은 무엇인가요? 비행기의 양쪽 부분을 한 단어로 답해 보세요.",
+   "answer1_keywords": [
+    "날개"
+   ],
+   "answer1_display": "날개",
+   "hints1": [
+    "새나 비행기가 나는 데 쓰는 부분이에요.",
+    "양쪽으로 넓게 펼 수 있어요.",
+    "지우가 조금 펴 주었어요."
+   ],
+   "quiz2": "지우의 비행기가 멀리 날아간 까닭은 무엇인가요? 오후에 살랑 불어온 것을 떠올려 답해 보세요.",
+   "answer2_keywords": [
+    "바람을 타고"
+   ],
+   "answer2_display": "바람을 타고 날아갔어요",
+   "hints2": [
+    "공기가 움직이며 밀어 주었어요.",
+    "지우는 방향을 바꾸어 던졌어요.",
+    "운동장을 가로질러 멀리 갔어요."
+   ],
+   "illustration_prompt": "A Korean elementary school child flying a paper airplane in a park on a breezy afternoon, warm children's book illustration, no text",
+   "publishAt": "2027-01-03T05:00:00+09:00",
+   "source_type": "ai_generated_original"
+  },
+  {
+   "id": "e3-115",
+   "level": "elementary3",
+   "title": "달력에 동그라미 치기",
+   "body": "새해가 되자 유나는 방 벽에 새 달력을 걸었어요. 달력에는 빈칸이 많아서 무엇부터 적을지 고민되었지요. 엄마는 가족의 생일부터 찾아보자고 하셨어요. 유나는 할머니 생일이 있는 날에 빨간 동그라미를 치고, 작은 꽃 그림도 그렸어요.\n\n다음으로 유나는 친구와 약속한 날, 피아노 발표회 날에도 동그라미를 쳤어요. 달력을 보니 한 달이 금세 가득 차는 것 같았지요. 유나는 동그라미 옆에 작은 그림을 그려 넣으며, 그날이 오면 무엇을 할지 상상해 보았어요. 유나는 매일 아침 달력을 보며 오늘 할 일을 확인하기로 했어요. 동그라미가 하나씩 지나갈 때마다, 그날의 추억도 함께 쌓일 것 같아 마음이 설렜답니다.",
+   "quiz1": "유나가 새 달력을 건 곳은 어디인가요? 방 안에서 달력을 볼 수 있는 곳을 떠올려 답해 보세요.",
+   "answer1_keywords": [
+    "방 벽"
+   ],
+   "answer1_display": "방 벽",
+   "hints1": [
+    "그림이나 달력을 걸 수 있는 곳이에요.",
+    "방 안에 있어요.",
+    "유나가 새 달력을 걸었어요."
+   ],
+   "quiz2": "유나가 달력에서 가장 먼저 동그라미를 친 날은 누구의 생일인가요? 꽃 그림까지 그린 날을 떠올려 답해 보세요.",
+   "answer2_keywords": [
+    "할머니"
+   ],
+   "answer2_display": "할머니 생일",
+   "hints2": [
+    "가족 중 가장 어른인 분이에요.",
+    "빨간 동그라미와 꽃 그림을 그렸어요.",
+    "엄마가 먼저 찾아보자고 했어요."
+   ],
+   "illustration_prompt": "A Korean elementary school girl marking family birthdays with red circles on a new wall calendar, warm children's book illustration, no text",
+   "publishAt": "2027-01-03T05:00:00+09:00",
    "source_type": "ai_generated_original"
   }
  ]
